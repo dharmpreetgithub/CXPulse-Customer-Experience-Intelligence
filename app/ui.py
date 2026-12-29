@@ -35,8 +35,9 @@ h3 {font-size: 1.05rem !important; padding: 0 0 .2rem 0 !important;}
 """
 
 
-@st.cache_data(show_spinner="Loading data")
+@st.cache_resource(show_spinner="Loading data")
 def table(name):
+    """One copy shared by every visitor, which keeps memory low on small hosts. Never modify it in place."""
     return pd.read_parquet(ROOT / "data" / "processed" / f"{name}.parquet")
 
 
@@ -81,6 +82,8 @@ def sidebar_filters(orders):
         m &= orders.customer_state.isin(states)
     if cats:
         m &= orders.category.isin(cats)
+    if m.all():
+        return orders
     return orders[m]
 
 
