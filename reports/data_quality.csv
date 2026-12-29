@@ -1,0 +1,27 @@
+area,check,value,status,handling
+Uniqueness,stg_orders: duplicate keys,0.0,PASS,
+Uniqueness,stg_customers: duplicate keys,0.0,PASS,
+Uniqueness,stg_sellers: duplicate keys,0.0,PASS,
+Uniqueness,stg_products: duplicate keys,0.0,PASS,
+Uniqueness,stg_reviews: duplicate keys,0.0,PASS,
+Uniqueness,stg_geo: duplicate keys,0.0,PASS,
+Uniqueness,stg_order_items: duplicate keys,0.0,PASS,
+Uniqueness,stg_payments: duplicate keys,0.0,PASS,
+Referential integrity,stg_order_items.order_id not found in stg_orders,0.0,PASS,
+Referential integrity,stg_order_items.product_id not found in stg_products,0.0,PASS,
+Referential integrity,stg_order_items.seller_id not found in stg_sellers,0.0,PASS,
+Referential integrity,stg_payments.order_id not found in stg_orders,0.0,PASS,
+Referential integrity,stg_reviews.order_id not found in stg_orders,0.0,PASS,
+Referential integrity,stg_orders.customer_id not found in stg_customers,0.0,PASS,
+Join cardinality,mart_orders rows minus stg_orders rows,0.0,PASS,
+Reconciliation,Item value lost or gained in the order mart (R$),0.0,PASS,
+Join cardinality,mart_order_sellers rows vs distinct order-seller pairs,0.0,PASS,
+Known source issue,Raw review rows beyond one per order,551.0,NOTE,Latest answered review kept
+Known source issue,Orders without a review,768.0,NOTE,"Excluded from review KPIs, kept elsewhere"
+Known source issue,Orders without items,775.0,NOTE,Mostly cancelled or unavailable; no category or seller
+Known source issue,Status 'delivered' but no delivery date,8.0,NOTE,Treated as not delivered
+Known source issue,Carrier date later than delivery date,23.0,NOTE,"Kept; affects stage timings only, medians used"
+Known source issue,Orders without a usable distance,1267.0,NOTE,Median-imputed in the model only
+Known source issue,Products without a category,610.0,NOTE,Labelled 'unknown'
+Known source issue,Exact duplicate geolocation rows,261831.0,NOTE,Collapsed to one median point per zip prefix
+Known source issue,Orders outside Jan 2017 - Aug 2018,349.0,NOTE,"In totals, excluded from monthly trends and the model"

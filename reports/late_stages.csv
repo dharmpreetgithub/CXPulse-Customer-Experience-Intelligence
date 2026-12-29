@@ -1,0 +1,4 @@
+outcome,orders,median_approval_days,median_seller_days,median_transit_days,median_promised_days,negative_review_rate
+On time,89922,0.041667,1.75,6.958333,24.0,0.092677
+Late: seller shipped on time,4719,0.041667,2.0,28.875,23.0,0.621504
+Late: seller missed shipping limit,1814,0.041667,10.3125,15.291667,23.0,0.631579

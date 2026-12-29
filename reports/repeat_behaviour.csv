@@ -1,0 +1,5 @@
+factor,experience,customers,returned,repeat_rate_180d
+First delivery,Late,3667,59.0,0.016089
+First delivery,On time,51793,1038.0,0.020041
+First review,Negative (1-2),8792,144.0,0.016379
+First review,Neutral or positive (3-5),48225,983.0,0.020384

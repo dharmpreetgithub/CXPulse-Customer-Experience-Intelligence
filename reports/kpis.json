@@ -1,0 +1,25 @@
+{
+  "orders": 99441,
+  "delivered_orders": 96470,
+  "reviewed_orders": 98673,
+  "avg_review_score": 4.086386346822333,
+  "negative_review_rate": 0.1468892199487195,
+  "on_time_rate": 0.9322690992018244,
+  "late_rate": 0.06773090079817559,
+  "late_orders": 6534,
+  "avg_delay_days": 10.620140801958984,
+  "avg_delivery_days": 12.496848761272934,
+  "cancellation_rate": 0.012409368369183738,
+  "non_delivery_rate": 0.02987701249987429,
+  "item_value": 13591643.7,
+  "freight_share": 0.1660284429027521,
+  "repeat_purchase_rate": 0.031187562437562436,
+  "customers": 96096,
+  "seller_late_handoff_rate": 0.09003030303030303,
+  "clean_negative_rate": 0.08734154250856067,
+  "rca_fit": {
+    "n": 95824,
+    "converged": true,
+    "pseudo_r2": 0.17526516347340237
+  }
+}

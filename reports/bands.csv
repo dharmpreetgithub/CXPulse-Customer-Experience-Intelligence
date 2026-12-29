@@ -1,0 +1,11 @@
+measure,quintile,orders,band_min,band_max,negative_review_rate,late_rate
+Freight as share of item value,1,19294,0.0,0.115046,0.12361,0.068052
+Freight as share of item value,2,19294,0.11505,0.183022,0.123096,0.066135
+Freight as share of item value,3,19294,0.183023,0.27377,0.123441,0.064372
+Freight as share of item value,4,19294,0.273779,0.435345,0.135242,0.069814
+Freight as share of item value,5,19294,0.435345,21.447059,0.134948,0.070281
+Order value (R$),1,19294,0.85,39.0,0.108274,0.05893
+Order value (R$),2,19294,39.0,67.9,0.115567,0.065564
+Order value (R$),3,19294,67.9,106.6,0.126252,0.065979
+Order value (R$),4,19294,106.6,175.0,0.134468,0.073339
+Order value (R$),5,19294,175.0,13440.0,0.155865,0.074842

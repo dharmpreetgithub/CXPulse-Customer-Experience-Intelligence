@@ -1,0 +1,7 @@
+segment,customers,total_spend,avg_spend,median_recency_days,last_review_negative,last_order_late,share_of_customers,share_of_spend,action
+"New, high value",10382,4141886.23,398.94878,136.0,0.182366,0.082932,0.108803,0.304741,"Win the second order: flawless delivery, then a follow-up within 30 days."
+"New, standard",44990,3470342.45,77.135862,138.0,0.137426,0.073483,0.471494,0.255332,Low-cost onboarding and cross-sell.
+"Lapsed, high value",7230,2967318.07,410.417437,387.0,0.163898,0.061272,0.07577,0.218322,Reactivate; start with those whose last review was not negative.
+"Lapsed, standard",29906,2248950.09,75.200632,387.0,0.131071,0.052665,0.313414,0.165467,Low-cost channels only.
+"Returning, high value",2213,711505.3,321.511658,199.0,0.134301,0.060551,0.023192,0.052349,Protect: priority support and proactive delay alerts.
+"Returning, standard",699,51496.56,73.67176,216.0,0.135908,0.054363,0.007326,0.003789,Encourage a third order with relevant category offers.

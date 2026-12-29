@@ -1,0 +1,8 @@
+factor,label,odds_ratio,ci_low,ci_high,p_value,orders,raw_rate,raw_rate_without,raw_gap,adjusted_gap
+is_late,Delivered late,17.929239,16.855945,19.070874,0.0,6381.0,0.624197,0.092674,0.531523,0.531591
+multi_seller,Order split across sellers,10.620538,9.442319,11.945777,0.0,1261.0,0.471848,0.123484,0.348364,0.388368
+multi_item,"2+ items, one seller",2.859382,2.683339,3.046975,0.0,8267.0,0.23624,0.117855,0.118386,0.123168
+slow_on_time,On time but took over 21 days,1.787664,1.64808,1.93907,0.0,6053.0,0.159095,0.125976,0.033119,0.061357
+late_handoff,Seller missed shipping limit,1.284311,1.202073,1.372175,0.0,8609.0,0.237542,0.117262,0.12028,0.030704
+high_freight,Freight in top fifth of item value,1.111515,1.040019,1.187926,0.001829,19170.0,0.135003,0.126334,0.008669,0.009618
+log_value,Order value (per doubling),1.052082,1.030872,1.073729,1e-06,,,,,
