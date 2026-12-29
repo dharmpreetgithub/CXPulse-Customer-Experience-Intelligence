@@ -1,0 +1,8 @@
+key,orders,negative_rate,comparison_rate,gap,severity,excess_negatives,share_of_orders,recent_ratio,impact_score,scale_score,urgency_score,actionability_score,actionability_reason,total,quadrant,priority
+late,6534,0.624197,0.092674,0.531523,Critical,3391.650101,0.065707,0.539095,5,4,1,4,One message triggered by data already held. Needs agreement on refund or voucher rules.,3.8,Do first,P1
+sellers,26067,0.189342,0.131843,0.057499,Low,1484.691196,0.262135,0.838533,4,5,2,3,"The scorecard exists, but results depend on sellers cooperating.",3.6,Do first,P1
+stalled,2971,0.779923,0.092674,0.687249,Critical,1957.973067,0.029877,0.649263,4,3,2,4,Works from existing order statuses with one operations team.,3.4,Do first,P1
+category,25335,0.110524,0.078078,0.032446,Low,816.998794,0.254774,0.911589,3,5,3,3,"Manual review of listings and comments, category by category.",3.4,Do first,P2
+lane,8423,0.220219,0.140138,0.080081,Medium,666.194634,0.084703,0.821452,3,4,2,2,Needs a carrier contract or capacity change outside the CX team.,2.8,Plan as a project,P2
+split,1275,0.471848,0.123484,0.348364,High,439.286909,0.012822,1.299129,2,2,5,3,Needs a checkout and tracking change.,2.8,Quick win,P2
+risk,9944,0.147854,0.094737,0.053116,Low,869.965856,0.1,0.539095,3,5,1,3,The score must be wired into checkout or dispatch first.,3.0,Do first,Pilot

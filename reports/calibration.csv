@@ -1,0 +1,7 @@
+method,period,brier,calibration_error
+No adjustment,Choose (Jul 2017 to Apr 2018),0.07331,0.053949
+Re-centred on last 30 days,Choose (Jul 2017 to Apr 2018),0.079666,0.068562
+Re-centred on last 60 days,Choose (Jul 2017 to Apr 2018),0.075252,0.056823
+No adjustment,Check (May to Aug 2018),0.049779,0.073922
+Re-centred on last 30 days,Check (May to Aug 2018),0.046626,0.053142
+Re-centred on last 60 days,Check (May to Aug 2018),0.049667,0.065772

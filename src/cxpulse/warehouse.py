@@ -23,7 +23,7 @@ def build():
     PROCESSED.mkdir(parents=True, exist_ok=True)
     con = duckdb.connect(str(DB_PATH))
     load_raw(con)
-    for name in ("01_staging.sql", "02_marts.sql", "03_model_features.sql"):
+    for name in ("01_staging.sql", "02_marts.sql", "03_model_features.sql", "04_recovery_features.sql"):
         if (SQL / name).exists():
             run_sql_file(con, SQL / name)
     return con

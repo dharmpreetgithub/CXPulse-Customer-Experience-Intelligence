@@ -1,7 +1,7 @@
 [
   {
+    "key": "late",
     "title": "Act on late orders before day 3",
-    "priority": "P1",
     "owner": "Logistics and CX",
     "problem": "6.8% of delivered orders arrive after the promised date, and those orders produce 27% of all negative reviews.",
     "evidence": [
@@ -14,43 +14,27 @@
     "significance": "The largest single source of negative reviews in the data.",
     "action": "Trigger an alert on the promised date: tell the customer, give a new date, and escalate with the carrier within 48 hours. Send the review request after delivery, and track delay complaints separately so the change does not simply hide the problem.",
     "kpi": "Share of late orders resolved within 2 days; negative rate among late orders; late rate",
-    "caveat": "Observational. An A/B test of the alert is needed to measure its true effect."
-  },
-  {
-    "title": "Rescue orders that stall before delivery",
+    "caveat": "Observational. An A/B test of the alert is needed to measure its true effect.",
     "priority": "P1",
-    "owner": "Order operations",
-    "problem": "3.0% of orders have no completed delivery: cancelled, unavailable, or stuck in an earlier status.",
-    "evidence": [
-      "2,971 orders, with 78% negative reviews: the most severe experience measured.",
-      "They are 3.0% of orders but 15% of negative reviews.",
-      "Only 1.2% of orders are formally cancelled or unavailable, so most of this group is not visible in the cancellation rate."
-    ],
-    "segment": "Orders with no carrier scan or no delivery past the promised date",
-    "significance": "Small in volume, highest severity, and hidden from the usual cancellation KPI.",
-    "action": "Create a daily exception queue for orders with no status change past the shipping limit. Contact the seller, then offer the customer a replacement or refund without waiting for a complaint.",
-    "kpi": "Non-delivery rate; orders stuck more than 5 days past shipping limit; time to refund",
-    "caveat": "Some 'shipped' orders may have arrived without a recorded delivery date."
+    "severity": "Critical",
+    "quadrant": "Do first",
+    "score": 3.8,
+    "scores": {
+      "impact": 5,
+      "scale": 4,
+      "urgency": 1,
+      "actionability": 4
+    },
+    "affected_orders": 6534,
+    "direction": "Negative rate among late orders falls. The late rate itself is not expected to change.",
+    "investigate": "Root cause analysis: negative rate by days late. Investigation: delivery outcome.",
+    "measurement": "Randomise eligible late orders 50/50 between alert and no alert.",
+    "experiment": "delay_alert",
+    "monitoring": "Negative review rate among eligible orders: 61.2% in Mar to Aug 2018. Track weekly against the trailing eight weeks and investigate any week more than three standard errors away."
   },
   {
-    "title": "Fix the SP to RJ lane first",
-    "priority": "P1",
-    "owner": "Logistics",
-    "problem": "15 states have late rates reliably above the network average. Rio de Janeiro (RJ) matters most because of its volume.",
-    "evidence": [
-      "The SP to RJ lane has 1,152 late orders, 18% of the national total, at a 14.1% late rate.",
-      "Distance does not explain it: SP to MG has a median distance of 489 km against 383 km, and only 5.3% arrive late.",
-      "72% of late orders were handed to the carrier on time. Their median transit was 29 days, against 7 for on-time orders."
-    ],
-    "segment": "RJ, BA, SC, ES, CE, PE, MA, PA, AL, MS, PI, PB, SE, RN, TO",
-    "significance": "One lane holds 600 more late orders than it would at the network rate.",
-    "action": "Review carrier performance and last-mile capacity on this lane, trial a second carrier, and set promised dates from each lane's own delivery-time distribution instead of a broad national buffer.",
-    "kpi": "Late rate by lane; 90th percentile transit days; actual minus promised days",
-    "caveat": "The data has no carrier identity, so carrier and local causes cannot be separated."
-  },
-  {
+    "key": "sellers",
     "title": "Put weak sellers on a dispatch and quality plan",
-    "priority": "P2",
     "owner": "Seller management",
     "problem": "67 sellers have negative-review rates reliably above the network average, and another 86 regularly miss shipping limits.",
     "evidence": [
@@ -62,27 +46,59 @@
     "significance": "Watchlist sellers account for 20% of negative reviews on 14% of orders.",
     "action": "Share a monthly scorecard, agree a 30-day improvement plan, and limit promotion for sellers who do not recover. Judge sellers on dispatch, which they control, not on carrier delays.",
     "kpi": "Late-handoff rate; negative rate by seller tier; sellers leaving the watchlist",
-    "caveat": "Sellers with under 30 orders are not judged."
+    "caveat": "Sellers with under 30 orders are not judged.",
+    "priority": "P1",
+    "severity": "Low",
+    "quadrant": "Do first",
+    "score": 3.6,
+    "scores": {
+      "impact": 4,
+      "scale": 5,
+      "urgency": 2,
+      "actionability": 3
+    },
+    "affected_orders": 26067,
+    "direction": "Late-handoff rate and negative rate of flagged sellers fall.",
+    "investigate": "Investigation: seller benchmarking against expected negatives.",
+    "measurement": "Compare enrolled sellers with similar flagged sellers who start 30 days later, analysed by seller.",
+    "experiment": "seller_plan",
+    "monitoring": "Seller late-handoff rate: 14.9% in Mar to Aug 2018. Track weekly against the trailing eight weeks and investigate any week more than three standard errors away."
   },
   {
-    "title": "Set expectations on orders split across sellers",
-    "priority": "P2",
-    "owner": "Fulfilment and product",
-    "problem": "Orders with items from several sellers get poor reviews even though they are rarely recorded as late.",
+    "key": "stalled",
+    "title": "Rescue orders that stall before delivery",
+    "owner": "Order operations",
+    "problem": "3.0% of orders have no completed delivery: cancelled, unavailable, or stuck in an earlier status.",
     "evidence": [
-      "1,275 delivered orders, 47% negative, against 12% for the rest.",
-      "The adjusted gap is 39 points, second only to late delivery.",
-      "Buying 2+ items from one seller shows a smaller adjusted gap of 12 points, so basket size alone does not explain it."
+      "2,971 orders, with 78% negative reviews: the most severe experience measured.",
+      "They are 3.0% of orders but 15% of negative reviews.",
+      "Only 1.2% of orders are formally cancelled or unavailable, so most of this group is not visible in the cancellation rate."
     ],
-    "segment": "Orders with 2 or more sellers",
-    "significance": "Low volume but severe, and invisible in the on-time KPI.",
-    "action": "Show each parcel with its own date at checkout and in tracking, and request the review only after the last parcel arrives.",
-    "kpi": "Negative rate on multi-seller orders; share of orders with per-parcel tracking",
-    "caveat": "The data records one delivery date per order. Partial delivery is the likely explanation, not a proven one."
+    "segment": "Orders with no carrier scan or no delivery past the promised date",
+    "significance": "Small in volume, highest severity, and hidden from the usual cancellation KPI.",
+    "action": "Create a daily exception queue for orders with no status change past the shipping limit. Contact the seller, then offer the customer a replacement or refund without waiting for a complaint.",
+    "kpi": "Non-delivery rate; orders stuck more than 5 days past shipping limit; time to refund",
+    "caveat": "Some 'shipped' orders may have arrived without a recorded delivery date.",
+    "priority": "P1",
+    "severity": "Critical",
+    "quadrant": "Do first",
+    "score": 3.4,
+    "scores": {
+      "impact": 4,
+      "scale": 3,
+      "urgency": 2,
+      "actionability": 4
+    },
+    "affected_orders": 2971,
+    "direction": "Non-delivery rate falls, or negative rate among stalled orders falls.",
+    "investigate": "Customer journey: orders that never reach the carrier. Investigation: undelivered orders by seller.",
+    "measurement": "Randomise stalled orders 50/50 between the rescue queue and the current process.",
+    "experiment": "stalled",
+    "monitoring": "Negative review rate among eligible orders: 81.6% in Mar to Aug 2018. Track weekly against the trailing eight weeks and investigate any week more than three standard errors away."
   },
   {
+    "key": "category",
     "title": "Audit office furniture and bed bath table listings",
-    "priority": "P3",
     "owner": "Category management",
     "problem": "7 named categories disappoint customers even when the order is on time and comes from one seller.",
     "evidence": [
@@ -94,11 +110,91 @@
     "significance": "Logistics fixes will not remove this part of the dissatisfaction.",
     "action": "Read the negative comments for these categories, then correct size, material and colour information, packaging and assembly guidance.",
     "kpi": "Negative rate on on-time orders by category; return and complaint reasons",
-    "caveat": "The data shows where dissatisfaction sits, not the product-level reason."
+    "caveat": "The data shows where dissatisfaction sits, not the product-level reason.",
+    "priority": "P2",
+    "severity": "Low",
+    "quadrant": "Do first",
+    "score": 3.4,
+    "scores": {
+      "impact": 3,
+      "scale": 5,
+      "urgency": 3,
+      "actionability": 3
+    },
+    "affected_orders": 25335,
+    "direction": "Negative rate on on-time orders in these categories falls.",
+    "investigate": "Customer experience: on-time, single-seller orders by category.",
+    "measurement": "Fix half of the listings first, chosen at random by product, and compare with the other half.",
+    "experiment": null,
+    "monitoring": "Track weekly against the trailing eight weeks and investigate any week more than three standard errors away."
   },
   {
+    "key": "lane",
+    "title": "Fix the SP to RJ lane",
+    "owner": "Logistics",
+    "problem": "15 states have late rates reliably above the network average. Rio de Janeiro (RJ) matters most because of its volume.",
+    "evidence": [
+      "The SP to RJ lane has 1,152 late orders, 18% of the national total, at a 14.1% late rate.",
+      "Distance does not explain it: SP to MG has a median distance of 489 km against 383 km, and only 5.3% arrive late.",
+      "72% of late orders were handed to the carrier on time. Their median transit was 29 days, against 7 for on-time orders."
+    ],
+    "segment": "RJ, BA, SC, ES, CE, PE, MA, PA, AL, MS, PI, PB, SE, RN, TO",
+    "significance": "One lane holds 600 more late orders than it would at the network rate.",
+    "action": "Review carrier performance and last-mile capacity on this lane, trial a second carrier, and set promised dates from each lane's own delivery-time distribution instead of a broad national buffer.",
+    "kpi": "Late rate by lane; 90th percentile transit days; actual minus promised days",
+    "caveat": "The data has no carrier identity, so carrier and local causes cannot be separated.",
+    "priority": "P2",
+    "severity": "Medium",
+    "quadrant": "Plan as a project",
+    "score": 2.8,
+    "scores": {
+      "impact": 3,
+      "scale": 4,
+      "urgency": 2,
+      "actionability": 2
+    },
+    "affected_orders": 8423,
+    "direction": "Late rate on the lane falls towards the network average.",
+    "investigate": "Investigation: late deliveries by lane, then by quarter.",
+    "measurement": "Assign the second carrier at random by order. If that is impossible, alternate by week.",
+    "experiment": "lane",
+    "monitoring": "Late delivery rate on the lane: 12.0% in Mar to Aug 2018. Track weekly against the trailing eight weeks and investigate any week more than three standard errors away."
+  },
+  {
+    "key": "split",
+    "title": "Set expectations on orders split across sellers",
+    "owner": "Fulfilment and product",
+    "problem": "Orders with items from several sellers get poor reviews even though they are rarely recorded as late.",
+    "evidence": [
+      "1,275 delivered orders, 47% negative, against 12% for the rest.",
+      "The adjusted gap is 39 points, second only to late delivery.",
+      "Buying 2+ items from one seller shows a smaller adjusted gap of 12 points, so basket size alone does not explain it."
+    ],
+    "segment": "Orders with 2 or more sellers",
+    "significance": "Low volume but severe, and invisible in the on-time KPI.",
+    "action": "Show each parcel with its own date at checkout and in tracking, and request the review only after the last parcel arrives.",
+    "kpi": "Negative rate on multi-seller orders; share of orders with per-parcel tracking",
+    "caveat": "The data records one delivery date per order. Partial delivery is the likely explanation, not a proven one.",
+    "priority": "P2",
+    "severity": "High",
+    "quadrant": "Quick win",
+    "score": 2.8,
+    "scores": {
+      "impact": 2,
+      "scale": 2,
+      "urgency": 5,
+      "actionability": 3
+    },
+    "affected_orders": 1275,
+    "direction": "Negative rate on split orders falls.",
+    "investigate": "Investigation: basket type, then order value.",
+    "measurement": "Randomise split orders 50/50 between per-parcel dates and the current single date.",
+    "experiment": "split",
+    "monitoring": "Negative review rate among eligible orders: 46.8% in Mar to Aug 2018. Track weekly against the trailing eight weeks and investigate any week more than three standard errors away."
+  },
+  {
+    "key": "risk",
     "title": "Pilot risk-based delivery intervention",
-    "priority": "Pilot",
     "owner": "Analytics and logistics",
     "problem": "Operations cannot expedite every order and needs a way to choose.",
     "evidence": [
@@ -109,6 +205,22 @@
     "significance": "Useful for ranking cheap actions. Not accurate enough for expensive ones.",
     "action": "Use the score only for low-cost steps, such as a longer promised date or an early carrier check. Hold out a random control group to measure the effect.",
     "kpi": "Late rate, treated against control; precision in the top 10%",
-    "caveat": "Predicts delivery risk, not customer dissatisfaction."
+    "caveat": "Predicts delivery risk, not customer dissatisfaction.",
+    "priority": "Pilot",
+    "severity": "Low",
+    "quadrant": "Do first",
+    "score": 3.0,
+    "scores": {
+      "impact": 3,
+      "scale": 5,
+      "urgency": 1,
+      "actionability": 3
+    },
+    "affected_orders": 9944,
+    "direction": "Late rate among flagged orders falls against the control group.",
+    "investigate": "Delivery risk: attention queue by lane and state.",
+    "measurement": "Score all orders, act on a random half of the riskiest 10%.",
+    "experiment": "risk_check",
+    "monitoring": "Late delivery rate among eligible orders: 11.3% in Mar to Aug 2018. Track weekly against the trailing eight weeks and investigate any week more than three standard errors away."
   }
 ]

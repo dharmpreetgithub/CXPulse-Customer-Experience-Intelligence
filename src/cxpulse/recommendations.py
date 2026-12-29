@@ -1,4 +1,39 @@
-"""Recommendation engine: turns computed findings into actions. Every number comes from the data passed in."""
+"""Recommendation engine: DATA -> INSIGHT -> INVESTIGATION -> RECOMMENDATION -> ACTION -> KPI MONITORING.
+
+Every number comes from the data passed in. Priorities come from the scoring rules in prioritise.py.
+"""
+from .experiments import BY_KEY
+
+LINKS = {   # recommendation: (experiment, expected direction, where to investigate it in the dashboard, how to measure)
+    "late": ("delay_alert", "Negative rate among late orders falls. The late rate itself is not expected to change.",
+             "Root cause analysis: negative rate by days late. Investigation: delivery outcome.", "Randomise eligible late orders 50/50 between alert and no alert."),
+    "stalled": ("stalled", "Non-delivery rate falls, or negative rate among stalled orders falls.",
+                "Customer journey: orders that never reach the carrier. Investigation: undelivered orders by seller.", "Randomise stalled orders 50/50 between the rescue queue and the current process."),
+    "lane": ("lane", "Late rate on the lane falls towards the network average.",
+             "Investigation: late deliveries by lane, then by quarter.", "Assign the second carrier at random by order. If that is impossible, alternate by week."),
+    "sellers": ("seller_plan", "Late-handoff rate and negative rate of flagged sellers fall.",
+                "Investigation: seller benchmarking against expected negatives.", "Compare enrolled sellers with similar flagged sellers who start 30 days later, analysed by seller."),
+    "split": ("split", "Negative rate on split orders falls.", "Investigation: basket type, then order value.", "Randomise split orders 50/50 between per-parcel dates and the current single date."),
+    "category": (None, "Negative rate on on-time orders in these categories falls.", "Customer experience: on-time, single-seller orders by category.",
+                 "Fix half of the listings first, chosen at random by product, and compare with the other half."),
+    "risk": ("risk_check", "Late rate among flagged orders falls against the control group.", "Delivery risk: attention queue by lane and state.", "Score all orders, act on a random half of the riskiest 10%."),
+}
+
+
+def finish(recs, matrix, baselines):
+    """Add priority, severity, expected direction, measurement and monitoring to each recommendation, in priority order."""
+    m, b = matrix.set_index("key"), baselines.set_index("key")
+    out = []
+    for key in matrix.key:
+        r, s = next(x for x in recs if x["key"] == key), m.loc[key]
+        test, direction, investigate, measurement = LINKS[key]
+        monitor = "Track weekly against the trailing eight weeks and investigate any week more than three standard errors away."
+        if test:
+            monitor = f"{BY_KEY[test]['primary']}: {pct(b.loc[test, 'baseline'])} in Mar to Aug 2018. " + monitor
+        out.append({**r, "priority": s.priority, "severity": s.severity, "quadrant": s.quadrant, "score": round(float(s.total), 2),
+                    "scores": {k: int(s[f"{k}_score"]) for k in ("impact", "scale", "urgency", "actionability")}, "affected_orders": int(s.orders),
+                    "direction": direction, "investigate": investigate, "measurement": measurement, "experiment": test, "monitoring": monitor})
+    return out
 
 
 def pct(x, d=1):
@@ -27,7 +62,7 @@ def build(k, problems, delay, stages, states, lanes, sellers, categories, effect
 
     return [
         dict(
-            title="Act on late orders before day 3", priority="P1", owner="Logistics and CX",
+            key="late", title="Act on late orders before day 3", owner="Logistics and CX",
             problem=f"{pct(k['late_rate'])} of delivered orders arrive after the promised date, and those orders produce {pct(late.share_of_negatives, 0)} of all negative reviews.",
             evidence=[
                 f"{late.affected_orders:,.0f} late orders. {pct(late.negative_rate, 0)} of their reviews are negative, against {pct(late.comparison_rate, 0)} for on-time orders.",
@@ -41,7 +76,7 @@ def build(k, problems, delay, stages, states, lanes, sellers, categories, effect
             kpi="Share of late orders resolved within 2 days; negative rate among late orders; late rate",
             caveat="Observational. An A/B test of the alert is needed to measure its true effect."),
         dict(
-            title="Rescue orders that stall before delivery", priority="P1", owner="Order operations",
+            key="stalled", title="Rescue orders that stall before delivery", owner="Order operations",
             problem=f"{pct(k['non_delivery_rate'])} of orders have no completed delivery: cancelled, unavailable, or stuck in an earlier status.",
             evidence=[
                 f"{undelivered.affected_orders:,.0f} orders, with {pct(undelivered.negative_rate, 0)} negative reviews: the most severe experience measured.",
@@ -54,7 +89,7 @@ def build(k, problems, delay, stages, states, lanes, sellers, categories, effect
             kpi="Non-delivery rate; orders stuck more than 5 days past shipping limit; time to refund",
             caveat="Some 'shipped' orders may have arrived without a recorded delivery date."),
         dict(
-            title=f"Fix the {lane.seller_state} to {lane.customer_state} lane first", priority="P1", owner="Logistics",
+            key="lane", title=f"Fix the {lane.seller_state} to {lane.customer_state} lane", owner="Logistics",
             problem=f"{len(weak)} states have late rates reliably above the network average. Rio de Janeiro (RJ) matters most because of its volume.",
             evidence=[
                 f"The {lane.seller_state} to {lane.customer_state} lane has {lane.late_orders:,.0f} late orders, {pct(lane.late_orders / k['late_orders'], 0)} of the national total, at a {pct(lane.late_rate)} late rate.",
@@ -67,7 +102,7 @@ def build(k, problems, delay, stages, states, lanes, sellers, categories, effect
             kpi="Late rate by lane; 90th percentile transit days; actual minus promised days",
             caveat="The data has no carrier identity, so carrier and local causes cannot be separated."),
         dict(
-            title="Put weak sellers on a dispatch and quality plan", priority="P2", owner="Seller management",
+            key="sellers", title="Put weak sellers on a dispatch and quality plan", owner="Seller management",
             problem=f"{len(watch)} sellers have negative-review rates reliably above the network average, and another {len(risk)} regularly miss shipping limits.",
             evidence=[
                 f"Watchlist sellers: {pct(watch.negative_reviews.sum() / watch.reviewed_orders.sum())} negative reviews across {watch.reviewed_orders.sum():,.0f} reviewed orders, against {pct(k['negative_review_rate'])} overall.",
@@ -80,7 +115,7 @@ def build(k, problems, delay, stages, states, lanes, sellers, categories, effect
             kpi="Late-handoff rate; negative rate by seller tier; sellers leaving the watchlist",
             caveat="Sellers with under 30 orders are not judged."),
         dict(
-            title="Set expectations on orders split across sellers", priority="P2", owner="Fulfilment and product",
+            key="split", title="Set expectations on orders split across sellers", owner="Fulfilment and product",
             problem="Orders with items from several sellers get poor reviews even though they are rarely recorded as late.",
             evidence=[
                 f"{split.affected_orders:,.0f} delivered orders, {pct(split.negative_rate, 0)} negative, against {pct(split.comparison_rate, 0)} for the rest.",
@@ -93,7 +128,7 @@ def build(k, problems, delay, stages, states, lanes, sellers, categories, effect
             kpi="Negative rate on multi-seller orders; share of orders with per-parcel tracking",
             caveat="The data records one delivery date per order. Partial delivery is the likely explanation, not a proven one."),
         dict(
-            title=f"Audit {name(worst.category)} and {name(biggest.category)} listings", priority="P3", owner="Category management",
+            key="category", title=f"Audit {name(worst.category)} and {name(biggest.category)} listings", owner="Category management",
             problem=f"{len(bad)} named categories disappoint customers even when the order is on time and comes from one seller.",
             evidence=[
                 f"{name(worst.category).capitalize()}: {pct(worst.clean_negative_rate)} negative on on-time orders, against {pct(clean_all)} across categories.",
@@ -106,7 +141,7 @@ def build(k, problems, delay, stages, states, lanes, sellers, categories, effect
             kpi="Negative rate on on-time orders by category; return and complaint reasons",
             caveat="The data shows where dissatisfaction sits, not the product-level reason."),
         dict(
-            title="Pilot risk-based delivery intervention", priority="Pilot", owner="Analytics and logistics",
+            key="risk", title="Pilot risk-based delivery intervention", owner="Analytics and logistics",
             problem="Operations cannot expedite every order and needs a way to choose.",
             evidence=[
                 f"On unseen May-Aug 2018 orders, the riskiest 10% contained {pct(win['top10_recall'], 0)} of all late orders ({win['top10_recall'] / 0.10:.1f} times better than random).",

@@ -38,6 +38,9 @@ h3 {font-size: 1.05rem !important; padding: 0 0 .2rem 0 !important;}
   [data-testid="stHorizontalBlock"]:has([class*="st-key-panel"]) > [data-testid="stColumn"] {min-width:100%;}
 }
 @media (max-width: 640px) {.kpis {grid-template-columns:repeat(2, minmax(0, 1fr));}}
+.insight {border-left:3px solid var(--c); padding:2px 0 2px 12px; margin:0 0 14px;}
+.insight .t {font-weight:600; color:#191919;}
+.insight .d {color:#444; font-size:.92rem;}
 .rec-meta {color:#666; font-size:.85rem;}
 </style>
 """
@@ -93,6 +96,19 @@ def sidebar_filters(orders):
     if m.all():
         return orders
     return orders[m]
+
+
+@st.cache_resource(show_spinner=False)
+def prepared():
+    """Orders with the investigation dimensions and journey frictions added. Shared by all visitors; never modify it."""
+    from cxpulse import investigate, journey
+    return journey.add_frictions(investigate.prepare(table("orders"), table("sellers").set_index("seller_id").tier))
+
+
+def scoped_prepared():
+    df, _ = scope()
+    full = prepared()
+    return full if len(df) == len(full) else full.loc[df.index]
 
 
 def scope():
@@ -170,6 +186,14 @@ def panel(title, help=None):
     box = st.container(border=True, key="panel_" + "".join(c if c.isalnum() else "_" for c in title.lower()))
     box.subheader(title, help=help, anchor=False)
     return box
+
+
+def percent_column(name, help=None):
+    return st.column_config.NumberColumn(name, format="percent", help=help)
+
+
+def number_column(name, help=None, fmt="localized"):
+    return st.column_config.NumberColumn(name, format=fmt, help=help)
 
 
 def download(df, label, filename, key=None):
