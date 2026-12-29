@@ -1,0 +1,61 @@
+{
+  "period": "Jun to Aug 2018 compared with Mar to May 2018",
+  "insights": [
+    {
+      "kind": "Worse",
+      "metric": "is_late_handoff",
+      "size": 0.012445324833196103,
+      "title": "Seller late-handoff rate rose 1.2 points to 8.3%",
+      "detail": "Category health beauty stands out: 12% of orders, 32% of the net change.",
+      "evidence": [
+        "Customer state: SP contributed +0.75 points (7.2% to 8.9%, 8,680 orders).",
+        "Category: health beauty contributed +0.40 points (8.8% to 11.8%, 2,266 orders).",
+        "Seller state: SP contributed +1.08 points (6.8% to 8.4%, 13,071 orders).",
+        "95% interval for the change: +0.7 to +1.8 points."
+      ],
+      "context": "Mostly a real change within regions, not a shift in where orders come from."
+    },
+    {
+      "kind": "Better",
+      "metric": "is_late",
+      "size": 0.0649473536761789,
+      "title": "Late delivery rate fell 6.5 points to 3.6%",
+      "detail": "Customer state RJ stands out: 11% of orders, 23% of the net change.",
+      "evidence": [
+        "Customer state: RJ contributed -1.50 points (15.8% to 3.2%, 2,126 orders).",
+        "Category: bed bath table contributed -0.79 points (11.2% to 2.5%, 1,701 orders).",
+        "Seller state: SP contributed -4.90 points (10.8% to 4.0%, 12,960 orders).",
+        "95% interval for the change: -7.0 to -6.0 points."
+      ],
+      "context": "Mostly a real change within regions, not a shift in where orders come from."
+    },
+    {
+      "kind": "Better",
+      "metric": "is_negative",
+      "size": 0.05047901831704828,
+      "title": "Negative review rate fell 5.0 points to 10.9%",
+      "detail": "Customer state RJ stands out: 11% of orders, 27% of the net change.",
+      "evidence": [
+        "Customer state: RJ contributed -1.37 points (23.8% to 12.5%, 2,160 orders).",
+        "Category: health beauty contributed -0.70 points (15.5% to 9.1%, 2,266 orders).",
+        "Seller state: SP contributed -4.30 points (16.7% to 10.7%, 13,095 orders).",
+        "95% interval for the change: -5.7 to -4.4 points."
+      ],
+      "context": "Mostly a real change within regions, not a shift in where orders come from."
+    },
+    {
+      "kind": "Better",
+      "metric": "undelivered",
+      "size": 0.0031011390084440364,
+      "title": "Non-delivery rate fell 0.3 points to 1.9%",
+      "detail": "Customer state RJ stands out: 11% of orders, 40% of the net change.",
+      "evidence": [
+        "Customer state: RJ contributed -0.12 points (3.4% to 2.4%, 2,178 orders).",
+        "Category: sports leisure contributed -0.08 points (2.6% to 1.5%, 1,224 orders).",
+        "Seller state: SP contributed -0.42 points (2.1% to 1.6%, 13,165 orders).",
+        "95% interval for the change: -0.6 to -0.0 points."
+      ],
+      "context": "Mostly a real change within regions, not a shift in where orders come from."
+    }
+  ]
+}

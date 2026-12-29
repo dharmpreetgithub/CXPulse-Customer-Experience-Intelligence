@@ -1,0 +1,13 @@
+{
+  "months": 14,
+  "auc_min": 0.6137308060580124,
+  "auc_median": 0.6994060214492152,
+  "auc_max": 0.7672660972378271,
+  "capture_min": 0.17274939172749393,
+  "capture_median": 0.24134688840571195,
+  "capture_max": 0.3366013071895425,
+  "months_beating_lightgbm": 12,
+  "months_beating_state_rule": 13,
+  "calibration_choice": "No adjustment",
+  "calibration_rule": "lowest average Brier score on Jul 2017 to Apr 2018"
+}

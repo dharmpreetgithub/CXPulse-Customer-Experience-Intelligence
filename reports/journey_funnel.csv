@@ -1,0 +1,6 @@
+step,stage,orders,negative_rate_stopped_here,share_of_placed,lost_since_previous
+1,Order placed,99441,0.509677,1.0,
+2,Payment approved,99281,0.856075,0.998391,160
+3,Handed to carrier,97658,0.697464,0.98207,1623
+4,Delivered,96470,0.624197,0.970123,1188
+5,Delivered on time,89936,0.092674,0.904416,6534

@@ -81,6 +81,10 @@ SELECT
          THEN DATE_DIFF('day', CAST(purchased_at AS DATE), CAST(delivered_at AS DATE)) END AS delivery_days,
     DATE_DIFF('day', CAST(purchased_at AS DATE), promised_date) AS promised_days,
     order_status IN ('canceled', 'unavailable')   AS is_cancelled,
+    -- Journey stage durations. NULL when a stage was never reached.
+    DATE_DIFF('minute', purchased_at, approved_at) / 60.0        AS approval_hours,
+    DATE_DIFF('minute', approved_at, shipped_at) / 1440.0        AS handling_days,
+    DATE_DIFF('minute', shipped_at, delivered_at) / 1440.0       AS transit_days,
     -- Seller handed the parcel to the carrier after the agreed shipping limit.
     CASE WHEN shipped_at IS NOT NULL AND shipping_limit_at IS NOT NULL
          THEN shipped_at > shipping_limit_at END  AS is_late_handoff,

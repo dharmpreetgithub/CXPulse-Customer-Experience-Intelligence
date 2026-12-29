@@ -1,0 +1,80 @@
+{
+  "winner": "LightGBM",
+  "selection_rule": "highest ROC-AUC on validation (Mar-Apr 2018)",
+  "validation": [
+    {
+      "model": "Logistic regression",
+      "orders": 14194,
+      "negatives": 3004,
+      "base_rate": 0.21163872058616318,
+      "roc_auc": 0.839018767351009,
+      "pr_auc": 0.619204196807317,
+      "top10_precision": 0.7138830162085976,
+      "top10_recall": 0.33721704394141144
+    },
+    {
+      "model": "LightGBM",
+      "orders": 14194,
+      "negatives": 3004,
+      "base_rate": 0.21163872058616318,
+      "roc_auc": 0.8446467117421038,
+      "pr_auc": 0.6377627094809705,
+      "top10_precision": 0.7378435517970402,
+      "top10_recall": 0.3485352862849534
+    },
+    {
+      "model": "Simple rule (no model)",
+      "orders": 14194,
+      "negatives": 3004,
+      "base_rate": 0.21163872058616318,
+      "roc_auc": 0.8107459044776759,
+      "pr_auc": 0.5600968608279471,
+      "top10_precision": 0.715292459478506,
+      "top10_recall": 0.33788282290279625
+    }
+  ],
+  "test": [
+    {
+      "model": "Logistic regression",
+      "orders": 27089,
+      "negatives": 3074,
+      "base_rate": 0.11347779541511314,
+      "roc_auc": 0.7416612719414278,
+      "pr_auc": 0.38660667621813943,
+      "top10_precision": 0.4540420819490587,
+      "top10_recall": 0.40013012361743655
+    },
+    {
+      "model": "LightGBM",
+      "orders": 27089,
+      "negatives": 3074,
+      "base_rate": 0.11347779541511314,
+      "roc_auc": 0.7452234703126205,
+      "pr_auc": 0.4057451246253744,
+      "top10_precision": 0.4599483204134367,
+      "top10_recall": 0.4053350683148991
+    },
+    {
+      "model": "Simple rule (no model)",
+      "orders": 27089,
+      "negatives": 3074,
+      "base_rate": 0.11347779541511314,
+      "roc_auc": 0.6978324312323232,
+      "pr_auc": 0.30211038108377186,
+      "top10_precision": 0.45035068290882246,
+      "top10_recall": 0.39687703318152245
+    }
+  ],
+  "train_orders": 46243,
+  "refit_orders": 59605,
+  "test_auc_ci": [
+    0.7350352820280729,
+    0.7572297094995307
+  ],
+  "extra_recall_over_rule_ci": [
+    0.0013395658429069814,
+    0.01798188327737781
+  ],
+  "overdue_negative_rate": 0.5557586837294333,
+  "not_overdue_negative_rate": 0.08495756051556115
+}

@@ -1,0 +1,5 @@
+model,imbalance_handling,roc_auc,pr_auc,brier,calibration_error,mean_predicted,actual
+Logistic regression,None,0.730643,0.233711,0.101117,0.043156,0.076169,0.118397
+Logistic regression,Balanced weights,0.708221,0.212483,0.272799,0.399796,0.518194,0.118397
+LightGBM,None,0.707967,0.259663,0.103308,0.061901,0.056496,0.118397
+LightGBM,Balanced weights,0.727144,0.283532,0.188025,0.292033,0.41043,0.118397

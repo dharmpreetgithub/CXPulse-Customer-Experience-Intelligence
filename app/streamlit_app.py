@@ -17,15 +17,26 @@ if not (ui.ROOT / "data" / "processed" / "orders.parquet").exists():
 
 st.logo(str(Path(__file__).parent / "logo.svg"), size="large")
 
-page = st.navigation([
-    st.Page("views/overview.py", title="Executive overview", icon=":material/dashboard:", default=True),
-    st.Page("views/experience.py", title="Customer experience", icon=":material/reviews:"),
-    st.Page("views/delivery.py", title="Delivery and operations", icon=":material/local_shipping:"),
-    st.Page("views/root_cause.py", title="Root cause analysis", icon=":material/troubleshoot:"),
-    st.Page("views/risk.py", title="Predictive risk", icon=":material/online_prediction:"),
-    st.Page("views/simulator.py", title="Decision simulator", icon=":material/tune:"),
-    st.Page("views/recommendations.py", title="Recommendations", icon=":material/task_alt:"),
-])
+P = lambda file, title, icon, **kw: st.Page(f"views/{file}.py", title=title, icon=f":material/{icon}:", **kw)
+page = st.navigation({
+    "Monitor": [
+        P("overview", "Executive intelligence", "dashboard", default=True),
+        P("journey", "Customer journey", "route"),
+        P("experience", "Customer experience", "reviews"),
+        P("delivery", "Delivery and operations", "local_shipping"),
+    ],
+    "Diagnose": [
+        P("root_cause", "Root cause analysis", "troubleshoot"),
+        P("investigate", "Investigation", "manage_search"),
+        P("customers", "Customer intelligence", "groups"),
+    ],
+    "Predict and decide": [
+        P("risk", "Delivery risk", "online_prediction"),
+        P("simulator", "Decision simulator", "tune"),
+        P("experiments", "Experiment design", "science"),
+    ],
+    "Act": [P("recommendations", "Action centre", "task_alt")],
+})
 st.session_state["scope"] = ui.sidebar_filters(ui.table("orders"))
 with st.sidebar:
     st.caption("CXPulse. Olist public dataset, Sep 2016 to Oct 2018. Review scores are a satisfaction proxy, not CSAT or NPS.")
