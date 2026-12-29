@@ -47,7 +47,7 @@ with left, ui.panel("A small share of orders creates a large share of negative r
     ui.style(fig, 330, legend=True)
     fig.update_layout(bargap=0.3, bargroupgap=0.08, legend_traceorder="normal")
     fig.update_yaxes(autorange="reversed", showgrid=False, tickfont_color=ui.INK)
-    fig.update_xaxes(tickformat=".0%", range=[0, max(summary.order_share.max(), summary.negative_share.max()) * 1.12])
+    fig.update_xaxes(tickformat=".0%", tickangle=0, nticks=5, range=[0, max(summary.order_share.max(), summary.negative_share.max()) * 1.2])
     ui.show(fig, "contrib")
     two = summary.iloc[:2]
     st.markdown(f"Late and undelivered orders are **{ui.pct(two.order_share.sum())}** of orders and **{ui.pct(two.negative_share.sum())}** of negative reviews.")

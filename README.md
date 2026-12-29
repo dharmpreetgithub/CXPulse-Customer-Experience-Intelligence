@@ -4,6 +4,8 @@
 
 CXPulse analyses 99,441 real marketplace orders to show where customers have bad experiences, what those experiences are linked to, and what to fix first. It combines a SQL warehouse, root cause analysis, a delivery-risk model, a what-if simulator and a seven-page dashboard.
 
+**[Open the live dashboard](https://cxpulse-customer-experience-intelligence-ecv7gkre5eappn4vsvy9v.streamlit.app)** (if it is asleep, click the button to wake it and wait about a minute)
+
 ![Executive overview](docs/images/overview.png)
 
 ## Main findings

@@ -25,11 +25,19 @@ CSS = """
 h1 {font-size: 1.75rem !important; padding-bottom: 0 !important;}
 h3 {font-size: 1.05rem !important; padding: 0 0 .2rem 0 !important;}
 [class*="st-key-panel"] {background:#fff;}
-.kpi {background:#fff; border:1px solid #e3e6ea; border-radius:8px; padding:14px 16px; height:104px;}
+.kpis {display:grid; grid-template-columns:repeat(var(--n), minmax(0, 1fr)); gap:1rem;}
+.kpi {background:#fff; border:1px solid #e3e6ea; border-radius:8px; padding:14px 16px; min-height:104px;}
 .kpi .l {color:#666; font-size:.82rem;}
-.kpi .v {color:#191919; font-size:1.7rem; font-weight:600; line-height:1.35;}
+.kpi .v {color:#191919; font-size:1.7rem; font-weight:600; line-height:1.35; white-space:nowrap;}
 .kpi .n {color:#666; font-size:.78rem; line-height:1.3;}
 .note {color:#555; font-size:.9rem; margin:.1rem 0 .6rem;}
+/* Narrow windows: fewer KPI cards a row, and side-by-side panels stack instead of squeezing. */
+@media (max-width: 1200px) {
+  .kpis {grid-template-columns:repeat(var(--m), minmax(0, 1fr));}
+  [data-testid="stHorizontalBlock"]:has([class*="st-key-panel"]) {flex-wrap:wrap;}
+  [data-testid="stHorizontalBlock"]:has([class*="st-key-panel"]) > [data-testid="stColumn"] {min-width:100%;}
+}
+@media (max-width: 640px) {.kpis {grid-template-columns:repeat(2, minmax(0, 1fr));}}
 .rec-meta {color:#666; font-size:.85rem;}
 </style>
 """
@@ -112,10 +120,10 @@ def header(title, subtitle, scoped=True):
 
 def kpi_row(cards):
     """cards: list of (label, value, note, tooltip)."""
-    for col, (label, value, note, tip) in zip(st.columns(len(cards)), cards):
-        col.markdown(f'<div class="kpi" title="{escape(tip, quote=True)}"><div class="l">{escape(label)}</div>'
-                     f'<div class="v">{escape(value)}</div><div class="n">{escape(note)}</div></div>',
-                     unsafe_allow_html=True)
+    html = "".join(f'<div class="kpi" title="{escape(tip, quote=True)}"><div class="l">{escape(label)}</div>'
+                   f'<div class="v">{escape(value)}</div><div class="n">{escape(note)}</div></div>'
+                   for label, value, note, tip in cards)
+    st.markdown(f'<div class="kpis" style="--n:{len(cards)};--m:{2 if len(cards) == 4 else len(cards)}">{html}</div>', unsafe_allow_html=True)
     st.write("")
 
 
@@ -146,6 +154,7 @@ def hbar(labels, values, hover, color=BLUE, fmt=lambda v: pct(v), height=None, x
                            textfont=dict(color=INK)))
     style(fig, height or max(200, 30 * len(labels) + 60), x=x)
     fig.update_yaxes(autorange="reversed", showgrid=False, tickfont_color=INK, type="category")
+    fig.update_xaxes(tickangle=0, nticks=5)
     if percent:
         fig.update_xaxes(tickformat=".0%")
     top = max([v for v in values if pd.notna(v)], default=1)
