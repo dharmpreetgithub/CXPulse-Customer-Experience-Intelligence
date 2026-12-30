@@ -1,4 +1,24 @@
-# Methodology
+# Analytical methodology
+
+How the numbers in CXPulse are defined and calculated. Related documents: [architecture](ARCHITECTURE.md), [data dictionary](DATA_DICTIONARY.md), [model card](MODEL_CARD.md) and [business insights](BUSINESS_INSIGHTS.md).
+
+## KPIs
+
+Every KPI has one definition, in `src/cxpulse/kpis.py`. A test checks that it equals the SQL version in `sql/analysis/01_kpi_summary.sql`.
+
+| KPI | Numerator | Denominator | Value |
+|---|---|---|---|
+| Average review score | 403,216 stars | 98,673 reviewed orders | 4.09 |
+| Negative review rate | 14,494 reviews of 1-2 stars | 98,673 reviewed orders | 14.7% |
+| On-time delivery rate | 89,936 delivered by the promised day | 96,470 delivered orders | 93.2% |
+| Late delivery rate | 6,534 delivered after the promised day | 96,470 delivered orders | 6.8% |
+| Average delay | Days past the promise, summed | 6,534 late orders | 10.6 days (median 7) |
+| Cancellation rate | 1,234 canceled or unavailable | 99,441 orders | 1.2% |
+| Non-delivery rate | 2,971 with no completed delivery | 99,441 orders | 3.0% |
+| Repeat purchase rate | 2,997 customers with 2+ orders | 96,096 customers | 3.1% |
+| Freight share | R$2,256,599 freight | R$13,591,644 item value | 16.6% |
+
+Denominators differ on purpose. An order without a review cannot be negative or positive, and an undelivered order cannot be late or on time, so each rate uses only the orders for which it is defined.
 
 ## Data model
 
@@ -103,54 +123,9 @@ What goes wrong ("Problem") and where it concentrates ("Hotspot") are ranked sep
 - **Persistence check:** groups flagged on data before February 2018 are measured on later orders, because in-sample gaps for groups chosen on their outcome are flattering.
 - **Customers:** RFM with recency and spend in fifths. Frequency is a yes/no flag because about 3% of customers order twice. Clustering was left out: with almost no variation in frequency it would mostly redraw the recency and spend bands.
 
-## Delivery-risk model
+## Predictive models
 
-**Prediction point:** checkout. Actual shipping, delivery and review data for the order is never used.
-
-**History features:** a past order counts only once its outcome was known, which is the day after delivery if on time, or the day after the promised date if late. This uses DuckDB `ASOF JOIN` in `sql/03_model_features.sql`. A test recounts it by brute force.
-
-**Split**
-
-| Set | Orders | Purpose |
-|---|---|---|
-| Train | 50,356 with a promised date before 1 March 2018 | Fit |
-| Validation | 13,801 bought in March-April 2018 | Choose the model and cut-off |
-| Refit | 65,490 with a promised date before 1 May 2018 | Final fit |
-| Test | 25,352 bought in May-August 2018 | Final score |
-
-Cutting on the promised date means every training outcome was already known, without removing late orders selectively.
-
-**Selection rule:** highest ROC-AUC on validation. LightGBM had the better PR-AUC there (0.260 against 0.234), so another rule could have chosen it. It scored lower on the test months. Test scores for all three models were seen during development, but the choice rests on validation alone.
-
-**Cut-off:** the cut-off that maximised F1 on validation flags 60% of test orders, because the late rate fell from 11.8% to 4.4%. The recommended policy is therefore the riskiest 10% by rank.
-
-**Reference point:** ranking orders by their state's recent late rate alone gives a test ROC-AUC of 0.503.
-
-### Stress tests
-
-- **Backtest:** for each month from July 2017 to August 2018, the model is refitted on orders promised before that month and scored on that month's purchases.
-- **Imbalance:** balanced weights are compared with none on the validation months. ROC-AUC, PR-AUC and calibration error are reported.
-- **Calibration:** the log-odds are shifted so that predictions match the late rate of orders promised in the last 30 or 60 days. The method is chosen by Brier score on July 2017 to April 2018, then checked on later months. No adjustment won. The 30-day version did better afterwards, but that could not have been known.
-
-These months overlap with the validation and test periods, so the backtest shows stability. It is not new unseen evidence.
-
-## Service-recovery model
-
-**Prediction point:** the delivery day, or the day after the promised date if the order has not arrived. Orders already reviewed by then are left out. Cancelled orders are left out because the data has no cancellation date.
-
-**Training rows:** checkpoint at least 30 days before the cut-off, by which time over 99% of reviews had been answered.
-
-**Past negative rates** of sellers and categories come from other training rows (five folds). A first version left out only the row itself. That leaked the answer to the tree model, whose validation ROC-AUC was 0.71 against 0.84 after the fix. A test now guards against it.
-
-**Result, May-August 2018**
-
-| Method | ROC-AUC | PR-AUC | Precision, top 10% | Recall, top 10% |
-|---|---|---|---|---|
-| LightGBM (chosen on validation) | 0.745 | 0.406 | 0.460 | 0.405 |
-| Logistic regression | 0.742 | 0.387 | 0.454 | 0.400 |
-| Simple rule, no model | 0.698 | 0.302 | 0.450 | 0.397 |
-
-At 10% the model finds 0.8 points more negative reviews than the rule (95% interval 0.1 to 1.8). That does not justify running a model.
+Two models are covered in the [model card](MODEL_CARD.md): late-delivery risk at checkout, and service recovery at the delivery date. It gives their data splits, metrics, stress tests and limits.
 
 ## Priority matrix
 
