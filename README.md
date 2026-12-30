@@ -175,7 +175,7 @@ The experiment page turns recommendations into test designs with control, treatm
 
 ## Tests
 
-122 tests cover data loading, SQL, KPI values (hand-worked, and Python against SQL), statistics (against statsmodels), model leakage, backtest and calibration, simulator arithmetic, experiment design, insight and priority logic, and every dashboard page with filters, drill-downs and empty selections. GitHub Actions rebuilds everything from raw data and runs them on each pull request. The latest run is in [docs/TEST_RESULTS.md](docs/TEST_RESULTS.md).
+126 tests cover data loading, SQL, KPI values (hand-worked, and Python against SQL), statistics (against statsmodels), model leakage, backtest and calibration, simulator arithmetic, experiment design, insight and priority logic, refreshing after a deploy, and every dashboard page with filters, drill-downs and empty selections. GitHub Actions rebuilds everything from raw data and runs them on each pull request. The latest run is in [docs/TEST_RESULTS.md](docs/TEST_RESULTS.md).
 
 ## Limitations
 

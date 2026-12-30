@@ -2,6 +2,8 @@
 
 122 passed, 0 failed, 0 skipped. Run on 30 December 2026 (India time) from a fresh clone in a separate virtual environment, after `python run_pipeline.py`. Linux, Python 3.13.18. The suite was run in three parallel parts to save time.
 
+Added afterwards, on 30 December 2026: 4 tests in `tests/test_refresh.py` for the refresh after a deploy. The full suite of 126 then passed in the development environment, with 0 failed and 0 skipped. The list below is the earlier run of 122.
+
 ```
 tests/test_analysis.py::test_every_customer_has_one_segment PASSED
 tests/test_analysis.py::test_problem_counts_match_the_orders PASSED

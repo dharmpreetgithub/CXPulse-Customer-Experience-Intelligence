@@ -6,6 +6,9 @@ import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).parent))
 
+import refresh  # noqa: E402
+
+refresh.drop_stale()     # must run before the project modules are imported
 import ui  # noqa: E402
 
 st.set_page_config(page_title="CXPulse", page_icon=":material/monitoring:", layout="wide")
