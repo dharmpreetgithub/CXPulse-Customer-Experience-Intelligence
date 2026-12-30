@@ -2,11 +2,46 @@
 
 *From customer friction to data-driven business decisions.*
 
-CXPulse analyses 99,441 real marketplace orders to show where customers have bad experiences, what those experiences are linked to, and what to fix first. It combines a SQL warehouse, automated insights, root cause analysis, drill-down investigation, a backtested delivery-risk model, a decision simulator, experiment design and a prioritised action centre in an eleven-page dashboard.
+## LIVE DEMO: [open the dashboard](https://cxpulse-customer-experience-intelligence-ecv7gkre5eappn4vsvy9v.streamlit.app/)
 
-**[Open the live dashboard](https://cxpulse-customer-experience-intelligence-ecv7gkre5eappn4vsvy9v.streamlit.app)** (if it is asleep, click the button to wake it and wait about a minute)
+**https://cxpulse-customer-experience-intelligence-ecv7gkre5eappn4vsvy9v.streamlit.app/**
+
+No login is needed. If the app is asleep, press the wake button and wait about a minute.
+
+[![Tests](https://github.com/dharmpreetgithub/CXPulse-Customer-Experience-Intelligence/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/dharmpreetgithub/CXPulse-Customer-Experience-Intelligence/actions/workflows/tests.yml)
+[![Live demo](https://img.shields.io/badge/live_demo-Streamlit-ff4b4b?logo=streamlit&logoColor=white)](https://cxpulse-customer-experience-intelligence-ecv7gkre5eappn4vsvy9v.streamlit.app/)
+[![Python 3.12 in CI](https://img.shields.io/badge/Python-3.12_in_CI-3776ab?logo=python&logoColor=white)](.github/workflows/tests.yml)
+[![Automated tests](https://img.shields.io/badge/automated_tests-139-257de0?logo=pytest&logoColor=white)](docs/TEST_RESULTS.md)
 
 ![Executive intelligence](docs/images/overview.png)
+
+## Overview
+
+CXPulse analyses 99,441 real marketplace orders to show where customers have bad experiences, what those experiences are linked to, and what to fix first. A SQL warehouse feeds an eleven-page dashboard that goes from monitoring, to diagnosis, to prediction, to action.
+
+**Main capabilities**
+
+| | |
+|---|---|
+| **Monitor** | KPIs, automated insights with significance tests, unusual weeks, customer journey |
+| **Diagnose** | Adjusted root cause analysis, drill-down, fair seller benchmark, cohorts and segments |
+| **Predict** | Late-delivery risk with a 14-month backtest, and service recovery tested against a simple rule |
+| **Decide** | Scenario simulator, six experiment designs with sample sizes, prioritised action centre |
+
+**Technology stack:** SQL, DuckDB, Python, pandas, NumPy, SciPy, statsmodels, scikit-learn, LightGBM, Plotly, Streamlit, pytest, GitHub Actions.
+
+**Documentation**
+
+| Document | Content |
+|---|---|
+| [Business insights](docs/BUSINESS_INSIGHTS.md) | Findings and what to do about them |
+| [Architecture](docs/ARCHITECTURE.md) | Data flow, modules and design decisions |
+| [Data dictionary](docs/DATA_DICTIONARY.md) | Tables, fields and relationships |
+| [Analytical methodology](docs/ANALYTICAL_METHODOLOGY.md) | KPIs, SQL, statistics and segmentation |
+| [Model card](docs/MODEL_CARD.md) | Models, validation, limits and proper use |
+| [Interview guide](docs/INTERVIEW_GUIDE.md) | The whole project explained, from beginner to advanced |
+| [Deployment](docs/DEPLOYMENT.md) | Hosting, releases and troubleshooting |
+| [Test results](docs/TEST_RESULTS.md) | Latest full run |
 
 ## Main findings
 
@@ -21,6 +56,24 @@ CXPulse analyses 99,441 real marketplace orders to show where customers have bad
 9. **Freight burden is not a meaningful driver.** After adjustment, the most freight-heavy fifth of orders has a negative rate only 1 point higher.
 
 These are associations in historical data. They show where to act and what to test, not proven causes.
+
+## Dashboard screenshots
+
+| | |
+|---|---|
+| **Customer journey** ![Customer journey](docs/images/journey.png) | **Investigation** ![Investigation](docs/images/investigate.png) |
+| **Root cause analysis** ![Root cause analysis](docs/images/root_cause.png) | **Customer intelligence** ![Customer intelligence](docs/images/customers.png) |
+| **Delivery risk** ![Delivery risk](docs/images/risk.png) | **Decision simulator** ![Decision simulator](docs/images/simulator.png) |
+| **Experiment design** ![Experiment design](docs/images/experiments.png) | **Action centre** ![Action centre](docs/images/recommendations.png) |
+
+<details>
+<summary>Customer experience, and Delivery and operations</summary>
+
+![Customer experience](docs/images/experience.png)
+
+![Delivery and operations](docs/images/delivery.png)
+
+</details>
 
 ## Business problem
 
@@ -40,7 +93,7 @@ Management needs to know where customers have problems, why, how many are affect
 | | Experiment design | How would we prove that an action works, and how long would it take? |
 | Act | Action centre | What should each team do first, and how should it be monitored? |
 
-## Run it
+## Run it locally
 
 You need Python 3.11 or newer. The processed data is included, so the dashboard starts without rebuilding anything.
 
@@ -73,28 +126,21 @@ Tests that need the DuckDB file are skipped until the pipeline has run once.
 
 ```
 app/                 Streamlit dashboard: entry point, shared UI, one file per page in views/
-sql/                 01 staging, 02 marts, 03 delivery-risk features, 04 service-recovery features
+sql/                 4 files that build tables
 sql/analysis/        19 reusable analysis queries
-src/cxpulse/
-  ingest, validate, warehouse, kpis          data and KPI definitions
-  stats, insights, investigate, journey      tests, automated insights, drill-down, journey frictions
-  rca, segments, customers                   adjusted effects, tiers, retention
-  model, evaluation, recovery                delivery risk, monthly backtest, service recovery
-  simulator, experiments                     scenarios and test design
-  prioritise, recommendations, reporting     scoring, actions, executive report
-  pipeline                                   runs everything
-.github/workflows/   builds from raw data and runs every test on each pull request
-tests/               pytest suite, including in-process tests of every dashboard page
+src/cxpulse/         Python modules for data, diagnosis, prediction and decisions
+tests/               pytest suite, including every dashboard page
 data/processed/      Parquet tables the dashboard reads
-models/, reports/    saved model, metrics, and findings as CSV and JSON
-docs/                methodology, test results, screenshots
+models/, reports/    saved model, metrics, and findings as CSV, JSON and HTML
+docs/                documentation and screenshots
+.github/workflows/   builds from raw data and runs every test on each pull request
 ```
 
-**Stack:** Python, SQL, DuckDB, pandas, NumPy, statsmodels, scikit-learn, LightGBM, Plotly, Streamlit, pytest.
+The pipeline does the heavy work once and saves small files, so the dashboard starts without a database server. [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) explains each step and decision.
 
 ## Dataset
 
-[Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce): nine tables covering orders, customers, items, products, sellers, payments, reviews, geolocation and category translations, from September 2016 to October 2018. The pipeline downloads it from [Olist's GitHub repository](https://github.com/olist/work-at-olist-data). Raw files are not stored here. Check Olist's licence terms before any commercial use.
+[Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce): nine tables covering orders, customers, items, products, sellers, payments, reviews, geolocation and category translations, from September 2016 to October 2018. The pipeline downloads it from [Olist's GitHub repository](https://github.com/olist/work-at-olist-data). Raw files are not stored here. Fields and relationships are in the [data dictionary](docs/DATA_DICTIONARY.md). Check Olist's licence terms before any commercial use.
 
 ## KPI definitions
 
@@ -122,9 +168,7 @@ The review score is a **review-based satisfaction proxy**. It is not CSAT or NPS
 - **Worst combinations:** 817 pairs of factors were searched on orders before February 2018. Of the 63 flagged for negative reviews, 43 were still worse on later orders. Only those are shown.
 - **Segments:** a seller, state or category is only called weak when its whole 95% confidence interval is worse than average. Sellers flagged on orders before February 2018 still had 22.7% negative reviews afterwards, against 14.6% for other rated sellers.
 
-Details are in [docs/METHODOLOGY.md](docs/METHODOLOGY.md).
-
-![Root cause analysis](docs/images/root_cause.png)
+Details are in [docs/ANALYTICAL_METHODOLOGY.md](docs/ANALYTICAL_METHODOLOGY.md).
 
 ## Delivery-risk model
 
@@ -146,8 +190,7 @@ Precision, recall and F1 are test results. Checking the riskiest 10% of orders f
 
 **Service recovery, a second use case.** Scored on delivery day, or the day after a missed promise, a LightGBM model finds 40.5% of negative reviews in the top 10% of customers. A rule with no model (overdue first, then several sellers, then several items) finds 39.7%. **The recommendation is to use the rule.**
 
-
-![Delivery risk](docs/images/risk.png)
+Full details, intended use and limits are in the [model card](docs/MODEL_CARD.md).
 
 ## Recommendations
 
@@ -163,19 +206,15 @@ Precision, recall and F1 are test results. Checking the riskiest 10% of orders f
 
 Priorities come from published scoring rules: impact (counted twice), scale, urgency and actionability. The first three are measured. Actionability is a judgement with a stated reason. Each action also carries its evidence, expected direction, measurement method, monitoring rule and limitation. The full set can be downloaded as an [executive report](reports/executive_report.html).
 
-![Action centre](docs/images/recommendations.png)
-
 ## Decisions and experiments
 
 The simulator compares options with the same effort, shows which assumption the answer depends on most, and lists where every assumption comes from. With 25% of each problem fixed and half of each gap assumed causal, reducing late deliveries avoids the most negative reviews (424), and rescuing undelivered orders avoids the most per order fixed.
 
 The experiment page turns recommendations into test designs with control, treatment, guardrails and success criteria. Baselines and volumes come from March-August 2018. To detect a 20% improvement, a delay alert needs 516 orders and about 5 weeks of enrolment. Testing a second carrier on the São Paulo to Rio lane would take 47 weeks, so it needs a bolder change or a different KPI. No experiment has been run.
 
-![Decision simulator](docs/images/simulator.png)
-
 ## Tests
 
-126 tests cover data loading, SQL, KPI values (hand-worked, and Python against SQL), statistics (against statsmodels), model leakage, backtest and calibration, simulator arithmetic, experiment design, insight and priority logic, refreshing after a deploy, and every dashboard page with filters, drill-downs and empty selections. GitHub Actions rebuilds everything from raw data and runs them on each pull request. The latest run is in [docs/TEST_RESULTS.md](docs/TEST_RESULTS.md).
+139 tests cover data loading, SQL, KPI values (hand-worked, and Python against SQL), statistics (against statsmodels), model leakage, backtest and calibration, simulator arithmetic, experiment design, insight and priority logic, refreshing after a deploy, documentation links and figures, and every dashboard page with filters, drill-downs and empty selections. GitHub Actions rebuilds everything from raw data and runs them on each pull request. The latest run is in [docs/TEST_RESULTS.md](docs/TEST_RESULTS.md).
 
 ## Limitations
 

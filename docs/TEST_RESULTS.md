@@ -1,8 +1,8 @@
 # Test results
 
-122 passed, 0 failed, 0 skipped. Run on 30 December 2026 (India time) from a fresh clone in a separate virtual environment, after `python run_pipeline.py`. Linux, Python 3.13.18. The suite was run in three parallel parts to save time.
+139 passed, 0 failed or skipped. Run on 30 December 2026 on Linux with Python 3.13.18, with the warehouse built by `python run_pipeline.py`. The suite was run in three parallel parts to save time.
 
-Added afterwards, on 30 December 2026: 4 tests in `tests/test_refresh.py` for the refresh after a deploy. The full suite of 126 then passed in the development environment, with 0 failed and 0 skipped. The list below is the earlier run of 122.
+GitHub Actions repeats this on Python 3.12 for every pull request: it installs everything on a clean machine, rebuilds from the raw data and runs the full suite. See the [latest runs](https://github.com/dharmpreetgithub/CXPulse-Customer-Experience-Intelligence/actions/workflows/tests.yml).
 
 ```
 tests/test_analysis.py::test_every_customer_has_one_segment PASSED
@@ -46,6 +46,19 @@ tests/test_dashboard.py::test_tiny_and_empty_selections[journey] PASSED
 tests/test_dashboard.py::test_tiny_and_empty_selections[overview] PASSED
 tests/test_dashboard.py::test_tiny_and_empty_selections[root_cause] PASSED
 tests/test_dashboard.py::test_tiny_and_empty_selections[simulator] PASSED
+tests/test_docs.py::test_guide_covers_what_it_promises PASSED
+tests/test_docs.py::test_guide_sql_examples_run PASSED
+tests/test_docs.py::test_headline_figures_match_the_reports PASSED
+tests/test_docs.py::test_internal_links_resolve[ANALYTICAL_METHODOLOGY.md] PASSED
+tests/test_docs.py::test_internal_links_resolve[ARCHITECTURE.md] PASSED
+tests/test_docs.py::test_internal_links_resolve[BUSINESS_INSIGHTS.md] PASSED
+tests/test_docs.py::test_internal_links_resolve[DATA_DICTIONARY.md] PASSED
+tests/test_docs.py::test_internal_links_resolve[DEPLOYMENT.md] PASSED
+tests/test_docs.py::test_internal_links_resolve[INTERVIEW_GUIDE.md] PASSED
+tests/test_docs.py::test_internal_links_resolve[MODEL_CARD.md] PASSED
+tests/test_docs.py::test_internal_links_resolve[README.md] PASSED
+tests/test_docs.py::test_internal_links_resolve[TEST_RESULTS.md] PASSED
+tests/test_docs.py::test_live_link_is_at_the_top_and_spelled_the_same_everywhere PASSED
 tests/test_evaluation.py::test_backtest_summary_matches_its_table PASSED
 tests/test_evaluation.py::test_calibration_error_known_values PASSED
 tests/test_evaluation.py::test_history_does_not_reveal_a_rows_own_outcome PASSED
@@ -87,6 +100,10 @@ tests/test_model.py::test_reported_metrics_match_saved_scores PASSED
 tests/test_model.py::test_saved_model_reproduces_saved_scores PASSED
 tests/test_model.py::test_seller_history_rebuilt_by_hand PASSED
 tests/test_model.py::test_training_labels_known_before_each_cutoff PASSED
+tests/test_refresh.py::test_changed_files_drop_modules_and_caches[data/processed/orders.parquet] PASSED
+tests/test_refresh.py::test_changed_files_drop_modules_and_caches[reports/insights.json] PASSED
+tests/test_refresh.py::test_changed_files_drop_modules_and_caches[src/cxpulse/simulator.py] PASSED
+tests/test_refresh.py::test_nothing_is_dropped_when_files_are_unchanged PASSED
 tests/test_simulator.py::test_category_lever_by_hand PASSED
 tests/test_simulator.py::test_equal_effort_comparison PASSED
 tests/test_simulator.py::test_everything_at_maximum_stays_valid PASSED
